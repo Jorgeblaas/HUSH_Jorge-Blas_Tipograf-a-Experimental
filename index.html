@@ -1,0 +1,127 @@
+<!DOCTYPE html>
+<html lang="es">
+
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>HUSH - the silence of visual noise</title>
+
+  <link rel="stylesheet" href="style.css" />
+  <link rel="icon" type="image/png" sizes="64x64" href="./assets/favicon_64.png">
+
+  <!-- Librerías p5 -->
+  <script src="libraries/p5.min.js"></script>
+  <script src="libraries/p5.sound.min.js"></script>
+
+  <!-- CLMTRACKR para eyetracking -->
+  <script src="https://www.auduno.com/clmtrackr/build/clmtrackr.min.js"></script>
+</head>
+
+<body>
+
+  <!-- ===============================
+       INTRO
+  =============================== -->
+  <div id="intro">
+    <div class="intro-content">
+      <h1>HUSH</h1>
+      <h2>the silence of visual noise / el silencio del ruido visual</h2>
+      <p>Click para iniciar</p>
+    </div>
+  </div>
+
+  <!-- ===============================
+       HOME
+  =============================== -->
+  <div id="home" class="home-hidden" aria-hidden="true">
+    <div class="home-content">
+      <h1>HUSH</h1>
+      <h2>the silence of visual noise / el silencio del ruido visual</h2>
+
+      <div class="home-grid">
+        <div class="home-text">
+          <p>
+            HUSH es un sistema tipográfico de carteles que reaccionan a la atención. <br> El proyecto parte
+            de una condición inicial de ruido: el mensaje existe, pero permanece fragmentado e
+            inestable, dificultando su lectura inmediata.
+          </p>
+
+          <p>
+            La legibilidad aparece únicamente como consecuencia de un acto consciente por parte del espectador. Al
+            detenerse, aproximarse o dirigir el foco, el sistema reduce progresivamente el ruido visual y permite que el
+            texto se recomponga mediante la mirada del usuario (con eyetracking mediante la webcam).
+          </p>
+
+          <p>
+            El ruido y el silencio no funcionan como estados opuestos, sino como condiciones negociables dentro del
+            sistema. La lectura se convierte así en una recompensa asociada
+            al tiempo, la presencia y la atención sostenida.
+          </p>
+
+          <p style="opacity:0.5; font-size:0.9em;">
+            Los controles y modos de interacción están disponibles en el icono de ayuda (<b>?</b>).
+          </p>
+
+          <button id="enter-system" class="home-button">ENTRAR AL SISTEMA</button>
+        </div>
+
+        <div class="home-media">
+          <video id="home-video" playsinline controls preload="metadata">
+            <source src="./assets/video_Blas.mp4" type="video/mp4" />
+          </video>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- BOTÓN DE AYUDA ? -->
+  <div id="help-button">?</div>
+
+  <!-- BOTÓN PARA VOLVER A LA HOME -->
+  <div id="home-button" aria-label="Volver a Home" title="Volver">←</div>
+
+  <!-- PANEL DE AYUDA ? -->
+  <div id="help-panel">
+    <h2>Controles Prototipo</h2>
+
+    <p><b>1</b> – Formato vertical responsive</p>
+    <p><b>2</b> – Formato horizontal responsive</p>
+
+    <p><b>4</b> – Paleta Color 1</p>
+    <p><b>5</b> – Paleta Color 2</p>
+    <p><b>6</b> – Paleta Color 3</p>
+
+    <p><b>7</b> – Texto 1</p>
+    <p><b>8</b> – Texto 2</p>
+    <p><b>9</b> – Texto 3</p>
+
+    <p><b>* Barra de Espacio</b> – Reconstrucción total</p>
+
+    <p><b>Z</b> – Activar/desactivar spot selectivo</p>
+    <p><b>X</b> – Pausa progresiva (manual)</p>
+    <p><b>* Sensor Arduino</b> – (automático)</p>
+    <p><b>C</b> – Mostrar punto rojo del eyetracking</p>
+    <p><b>V</b> – Activar/desactivar spot eyetracking</p>
+    <p><b>B</b> – Activar/desactivar cursor del ratón (simulación)</p>
+
+    <p><b>G</b> – Iniciar/detener grabación cartel</p>
+
+    <p style="opacity:0.75; margin-top:12px;">Click fuera para cerrar</p>
+  </div>
+
+  <!-- CONTENEDOR DEL POSTER -->
+  <div id="canvas-container"></div>
+
+  <!-- INDICADOR REC (RECORDING)-->
+  <div id="rec-indicator"></div>
+  <div id="rec-label">● REC</div>
+
+  <!-- Scripts -->
+  <script src="intro.js"></script>
+  <script src="home.js"></script>
+  <script src="framework.js"></script>
+  <script src="main.js"></script>
+
+</body>
+
+</html>
